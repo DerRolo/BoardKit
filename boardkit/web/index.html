@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="board-key" content="%KEY%">
+<title>Board</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/board.css">
+<script src="/board.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="row">
+    <h1 id="name">Board</h1>
+    <nav id="views" aria-label="Ansicht"></nav>
+    <span class="gap"></span>
+    <span id="saved" role="status" aria-live="polite"></span>
+    <button id="undo" title="Letzte eigene Änderung an Priorität, Platz oder Status zurücknehmen">Rückgängig</button>
+    <button id="add" class="main">Neue Aufgabe</button>
+    <button id="theme" title="Hell oder dunkel">Hell/Dunkel</button>
+    <button id="stop" title="Beendet den Dienst, die Liste bleibt">Beenden</button>
+  </div>
+  <div class="row facts" id="facts"></div>
+  <div class="row" id="filters">
+    <input id="find" type="search" placeholder="Suchen" aria-label="Suchen">
+    <select id="category" aria-label="Kategorie"></select>
+    <select id="priority" aria-label="Priorität"></select>
+    <select id="state" aria-label="Status"></select>
+    <button class="chip" data-chip="noue" aria-pressed="false">Ohne UE5</button>
+    <button class="chip" data-chip="nogpu" aria-pressed="false">Ohne GPU-Last</button>
+    <button class="chip" data-chip="side" aria-pressed="false">Nebenarbeiten</button>
+    <button class="chip" data-chip="blocked" aria-pressed="false">Blockiert</button>
+    <button class="chip" data-chip="check" aria-pressed="false">Prüfung offen</button>
+    <span id="count"></span>
+  </div>
+  <div id="legend" role="group" aria-label="Bereiche"></div>
+</header>
+<main id="main"></main>
+<dialog id="card"></dialog>
+<div id="menu" role="menu" hidden></div>
+</body>
+</html>
